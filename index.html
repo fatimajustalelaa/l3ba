@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>وييي </title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  background: #05070c;
+  color: #f2f2f2;
+  direction: rtl;
+}
+
+/* ===== الشاشات ===== */
+.screen {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.show {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== صندوق ===== */
+.box {
+  width: 90%;
+  max-width: 650px;
+  background: rgba(20,30,50,0.75);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* ===== أزرار ===== */
+button {
+  padding: 12px 26px;
+  margin: 6px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(135deg,#6c8ebf,#4f6fa5);
+  color: #fff;
+  transition: 0.25s;
+}
+
+
+.storyBox {
+  width: 90%;
+  max-width: 700px;
+  background: rgba(10, 15, 30, 0.85);
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+
+.scene1 {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    animation: fade 0.6s ease;
+}
+
+.scene2 {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    animation: fade 0.6s ease;
+}
+
+
+#choices {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    background: linear-gradient(135deg, #5a7fb3, #3b5f8f);
+}
+
+/* لما تضغط الزر */
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4) inset;
+    background: linear-gradient(135deg, #4f6fa5, #3b5f8f);
+}
+.storyBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.btn-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+.btn-text {
+    display: inline-block;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= البداية ================= -->
+<div id="start" class="screen show"
+style="background-image:url('https://i.pinimg.com/1200x/96/01/4c/96014ce5f71468ba96cc4e7e49859984.jpg')">
+  <div class="box">
+    <h2>ما ستراه الان هو مجرد محاولة لصناعة لعبة قصصيه</h2>
+     <button onclick="starty()">ابدأ</button>
+  
+  </div>
+</div>
+
+<!-- ================= PART 1 ================= -->
+<div id="part1" class="screen">
+  <div class="storyBox">
+    <img id="scene1" class="scene1" src="seeu.png">
+
+    <p id="text1">
+      الساعة 1:47 فجرًا.<br>
+      هاتفك يضيء بإشعار غريب من تطبيق لم تحمله مسبقا:<br><br>
+      «نحن نراك الآن.»
+    </p>
+
+    <div id="choices1">
+      <button onclick="lookBack()">تنظر خلفك</button>
+      <button onclick="closePhone()">تغلق الهاتف</button>
+    </div>
+  </div>
+</div>
+<!-- ================= PART 2 ================= -->
+<div id="part2" class="screen">
+  <div class="storyBox">
+    <img id="scene2" class="scene2" src=" ">
+
+    <p id="text2">PART 2 <br> كيف كانت اخر نهايه وصلت لها ؟</p>
+   <div id="choices2">
+        <button onclick="first()">
+            <img src="phone3.png" class="btn-img" alt="">
+            <span class="btn-text">تلعب لعبه</span>
+        </button>
+
+        <button onclick="sec()">
+            <img src="room2.png" class="btn-img" alt="">
+            <span class="btn-text">تستيقظ على رساله سنلتقي لاحقا</span>
+        </button>
+
+        <button onclick="third()">
+            <img src="exit.png" class="btn-img" alt="">
+            <span class="btn-text">غادرت المنزل</span>
+        </button>
+    </div>
+  </div>
+</div>
+<!-- ================= PART 3 ================= -->
+s
+<div id="part3" class="screen">
+  <img id="scene2" class="scene2" src=" ">
+  <div class="box">
+    <p id="p3-text">لم يتم تحميله للان نعتذرررر </p>
+    <div id="p3-choices"></div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<audio id="bgMusic" src="back.mp3" loop muted></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+/* =================================================
+   دالة عامة للتنقل بين الأجزاء
+================================================= */
+function goPart(id) {
+  document.querySelectorAll('.screen').forEach(s => s.style.display = "none");
+  document.getElementById(id).style.display = "flex";
+}
+
+/* =================================================
+   🔹🔹🔹 هنا تكتبين دوال PART 1 🔹🔹🔹
+================================================= */
+
+  function lookBack() {
+    document.getElementById("scene1").src = "mirror.png";
+    document.getElementById("text1").innerHTML =
+        "تلتفت ببطء…<br>الغرفة فارغة،<br>لكن انعكاسك يتأخر.";
+
+    document.getElementById("choices1").innerHTML = `
+        <button onclick="badEnding()">تكسر المرآة</button>
+        <button onclick="escape()">تهرب</button>
+    `;
+}
+
+function closePhone() {
+    document.getElementById("scene1").src = "phone.png";
+    document.getElementById("text1").innerHTML =
+        "تغلق الهاتف…<br>اشعار اخر !<br>«قرار ذكي.»";
+
+    document.getElementById("choices1").innerHTML = `
+        <button onclick="goodEnding()">تحذف التطبيق</button>
+ <button onclick="Ending()">تتركه وتنام </button>
+
+    `;
+}
+
+function badEnding() {
+    document.getElementById("scene1").src = "broken_mirror.png";
+    document.getElementById("text1").innerHTML =
+        "الزجاج يتحطم…<br>لكن الانعكاس لا يختفي.<br>تنزف يدك بسبب تكسر الزجاج <br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="helth()">تحاول تضميد يدك اولا </button>
+<button onclick="run1()">تهرب خوفا</button>
+    `;
+
+}
+
+function helth() {
+    document.getElementById("scene1").src = "dontrun.png";
+    document.getElementById("text1").innerHTML =
+        "تذهب الى المطبخ للبحث عن ضمادات<br>كان المطبخ مقلوبا رأسا على عقب و توجد بقع دماء منتشره كوَّنت كلمه:<br><br><strong>لا تحاول الهروب ! </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="serch()">تتجاهل و تكمل البحث </button>
+<button onclick="phone()">تقرر فتح هاتفك على ذلك التطبيق</button>
+    `;
+
+}
+function serch() {
+   
+    document.getElementById("text1").innerHTML =
+        "تحاول البحث في كل مكان لكن لا يمكنك فتح الادراج <br><br>بينما يستمر جهازك بأصوات و اشعارات<br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تتفقد الهاتف </button>
+<button onclick="broke2()">تحاول كسر الدرج</button>
+    `;
+
+}
+
+function broke2() {
+    document.getElementById("scene1").src = "key.png";
+    document.getElementById("text1").innerHTML =
+        "ينكسر الدرج و تجد المفتاح !!<br><br> <br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="helth2()">تحاول تضميد يدك اولا </button>
+<button onclick="run2()">تتجه نحو الباب للمغادره </button>
+    `;
+
+}
+
+function run2() {
+    document.getElementById("scene1").src = "door.png";
+    document.getElementById("text1").innerHTML =
+        "قفل الباب مكسور لا يمكنك فتحه !<br>مكتوب على الباب:<br> قلت لك لا تحاول الهروب !! <br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح هاتفك؟ </button>
+<button onclick="sleep()">تركض لتنام وكأن شيءاََ لم يحدث</button>
+    `;
+
+}
+
+
+function sleep() {
+    document.getElementById("scene1").src = "room2.png";
+    document.getElementById("text1").innerHTML =
+        "تذهب الى سريرك مرتعب من الذي حصل تحاول تجاهل كل ما تراه و رأيته <br>وسط الظلام غططت في النوم اخيرا<br>لتستيقظ على اشعار: <br><strong> سنلتقي لاحقا  </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+
+<button onclick="resetPart2(); goPart('part2')">PART 2</button>
+    `;
+
+}
+
+
+function run1() {
+    document.getElementById("scene1").src = "mmr.png";
+    document.getElementById("text1").innerHTML =
+        "تجري خوفا مغادرا الغرفه بينما كنت تشعر بحركه داخل منزلك و تسمع تكسير اشياء <br><br><br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="run3()"> تخرج من المنزل  </button>
+<button onclick="police()">تتصل على الشرطه</button>
+    `;
+
+}
+
+function run3() {
+    document.getElementById("scene1").src = "door2.png";
+    document.getElementById("text1").innerHTML =
+        "تجري الى الباب مسرعا لتراه مقفل  <br><br> <br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="door1()">تحاول كسر الباب </button>
+<button onclick="keys()">تبحث عن المفتاح</button>
+    `;
+
+}
+
+function door1() {
+  document.getElementById("text1").innerHTML =
+        "انت اضعف من ان تكسره بيدك ! <br><br> <br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="metal()">تبحث عن آله  </button>
+<button onclick="keys()">تحاول البحث عن مفتاح</button>
+    `;
+
+}
+
+function metal() {
+    document.getElementById("scene1").src = "dontrun.png";
+    document.getElementById("text1").innerHTML =
+        "تذهب الى المطبخ و تراه مقلوبا رأساََ على عقب  <br>وتوجد بقع دم كونت جمله<br><br><strong>لا تحاول الهرب!  </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="serch4()">لا تهتم و تكمل البحث  </button>
+<button onclick="phone()">تفتح هاتفك على ذلك التطبيق</button>
+
+    `;
+
+}
+
+function serch4() {
+    
+    document.getElementById("text1").innerHTML =
+        "الادراج كلهه لا يمكن فتحها  <br>بينما كان الهاتف يستمر بأصدار الاصوات و الاشعارات <br> <br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تتفقد الهاتف </button>
+<button onclick="broke3()">تحاول كسر الدرج</button>
+    `;
+
+}
+
+function broke3() {
+    document.getElementById("scene1").src = "door.png";
+    document.getElementById("text1").innerHTML =
+        "استطعت كسر الدرج وفتحه  <br>رائع وجدت المفتاح!<br>تنطلق للباب لفتحه لكن قفل الباب مسكور و مكتوب على الباب<br><strong>قلت لك لا تحاول الهرب!! </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح الهاتف  </button>
+<button onclick="sleep()">تذهب لتنام و كأن شيءاََ لو يحدث</button>
+<button onclick="metal2()">تعود للبحث عن شيء تكسر فيه الباب </button>
+    `;
+
+}
+
+
+function metal2() {
+    document.getElementById("scene1").src = "mirror2.png";
+    document.getElementById("text1").innerHTML =
+        "بحثت بالمنزل بأكمله ولم تجد شيءاََ او طريقه او مفتاح  <br>تنضر بيأس متعب نحو انعكاسك في المرآه في الظلام لتراها تاره تبتسسم و تاره تضهر وجهه الذيي يلهث متعباََ <br>بينما كان الجهاز يستمر في الاشعارات<br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح الهاتف  </button>
+<button onclick="sleep()">تقرر الذهاب للنوم</button>
+    `;
+
+}
+
+
+function keys() {
+    document.getElementById("scene1").src = "rooml.png";
+    document.getElementById("text1").innerHTML =
+        " تعود لغرفتك للبحث عن مفاتيح  <br>فتجدها مبعثره كليا  <br>بينما كان الجهاز يستمر في الاشعارات<br><strong> </strong>";
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح الهاتف  </button>
+<button onclick="keys2()">تستمر بالبحث عن المفاتيح</button>
+    `;
+
+}
+
+function keys2() {
+   
+    document.getElementById("text1").innerHTML =
+        "تحاول البحث في كل مكان لكن لا يمكنك فتح الادراج <br><br>بينما يستمر جهازك بأصوات و اشعارات<br><strong></strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح الهاتف  </button>
+<button onclick="broke1()">تحاول كسر الدرج</button>
+    `;
+
+}
+
+
+function broke1() {
+    document.getElementById("scene1").src = "door.png";
+    document.getElementById("text1").innerHTML =
+      " استطعت كسر الدرج وفتحه  <br>رائع وجدت المفتاح!<br>تنطلق للباب لفتحه لكن قفل الباب مسكور و مكتوب على الباب<br><strong> قلت لك لا تحاول الهرب!!</strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح التطبيق الغريب ذلك على الهاتف   </button>
+<button onclick="sleep()">تذهب لتنام كأن شيءاََ لم يحصل </button>
+    `;
+
+}
+
+
+function helth2() {
+    document.getElementById("scene1").src = "helth.png";
+    document.getElementById("text1").innerHTML =
+     "تبحث فالادراج الاخرى عن ضمادات ... وجدت ضماده لكن <br>كانت هناك رساله بجانبها فتحت الرساله مكتوب:<br><br><strong> انصحك بالاستماع للاوامر ولا تحاول الهروب و.....عد لسريرك الان </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="keys3()">تأخذ المفتاح لفتح الباب</button>
+    `;
+
+}
+
+
+
+function keys3() {
+    document.getElementById("scene1").src = "door2.png";
+    document.getElementById("text1").innerHTML =
+     "تجري للباب و تأخذ المفتاح لفتحه كان كسر الباب مقفول لايمكنك فتحه <br><br><br><strong> </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="broke5()">تحاول كسر الباب ؟</button>
+
+<button onclick="phone()">تفتح الهاتف</button>
+    `;
+
+}
+
+
+function broke5() {
+   
+    document.getElementById("text1").innerHTML =
+     "انت اضعف من ان تكسر الباب <br>تنضر قليلا ثم تذكر انك رأيت آله فعلا في المطبخ قد تساعدك لكسره !<br><br><strong> </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="kichen()">تعود للمطبخ</button>
+    `;
+
+}
+
+
+
+function kichen() {
+    document.getElementById("scene1").src = "metal.png";
+    document.getElementById("text1").innerHTML =
+     "انها موجوده لكن ....<br>لما تكثر الدماء فالمطبخ ؟<br><br><strong> </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="kichen2()">تأخذ الآله و تجري للباب</button>
+    `;
+
+}
+
+
+
+function kichen2() {
+    document.getElementById("scene1").src = "mmq.png";
+    document.getElementById("text1").innerHTML =
+     "<br>صوت صراخ يتردد في اذنك<br><br><strong>لا يمكنككك الهروب!!!!!!! </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="kichen3()">تستمر في محاوله كسر الباب</<button>
+    `;
+
+}
+
+
+
+function kichen3() {
+   
+    document.getElementById("text1").innerHTML =
+     "  <strong>لاااا لااا توقففف لااا تحاول </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="kichen4()">تستمر </button>
+    `;
+
+}
+
+
+
+function kichen4() {
+   
+    document.getElementById("text1").innerHTML =
+     "كسر الباب<br>صوت:<br><strong>خطوة وحده خارج المنزل و.... سوف تندم </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="sleep()">تستمع للنصيحه ؟</button>
+<button onclick="kichen5()">تخرج</button>
+    `;
+
+}
+
+
+
+function kichen5() {
+    document.getElementById("scene1").src = "exit.png";
+    document.getElementById("text1").innerHTML =
+     "   <strong> حسنا اذن لقد حذرتك </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+  <button onclick="resetPart2(); goPart('part2')">PART 2</button>
+
+    `;
+
+}
+
+
+function police() {
+    document.getElementById("scene1").src = "mmr.png";
+    document.getElementById("text1").innerHTML =
+     "لا يوجد خط <strong> </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="run3()">تخرج من المنزل </button>
+<button onclick="police2()">تحاول ان تهدأ وتجد حل</button>
+    `;
+
+}
+
+
+function police2() {
+    document.getElementById("scene1").src = "rooml.png";
+    document.getElementById("text1").innerHTML =
+     "تعود للغرفه و كانت مبعثره بالكامل <br>بكتابه على الجدار<strong>لما لا تنام ؟ </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+    <button onclick="phone()">تفتح هاتفك </button>
+<button onclick="run3()">تحاول المغادره من المنزل </button>
+
+<button onclick="sleep()">تذهب للسرير </button>
+    `;
+
+}
+
+
+function phone() {
+    document.getElementById("scene1").src = "phone3.png";
+    document.getElementById("text1").innerHTML =
+     "رساله واحده <br><strong>تلعب لعبه ؟  </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+  <button onclick="resetPart2(); goPart('part2')">نعم</button>
+
+<button onclick="phone2()">لا </button>
+    `;
+
+}
+
+
+
+
+function phone2() {
+  
+    document.getElementById("text1").innerHTML =
+     "<strong>تلعب لعبه ؟  </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+<button onclick="resetPart2(); goPart('part2')">نعم</button>
+<button onclick="phone3()">لا </button>
+    `;
+
+}
+
+
+
+
+
+function phone3() {
+   
+    document.getElementById("text1").innerHTML =
+     " <strong> العب اللعبه !! </strong>";
+
+
+    document.getElementById("choices1").innerHTML = `
+<button onclick="resetPart2(); goPart('part2')">نعم </button>
+<button onclick="resetPart2(); goPart('part2')">نعم </button>
+    `;
+
+}
+
+
+function escape() {
+    document.getElementById("scene1").src = "mmr.png";
+    document.getElementById("text1").innerHTML =
+        "الهروب لا يعني النجاة…!! <br> تركض في المنزل دون وجهه و انت ترى و تسمع اصوات و اشياء غير موجوده"
+
+    document.getElementById("choices1").innerHTML = `
+      <button onclick="run3()">تخرج من المنزل </button>
+ <button onclick="police()">تتصل على الشرطه </button>
+    `;
+}
+
+function goodEnding() {
+    document.getElementById("scene1").src = "phone3.png";
+    document.getElementById("text1").innerHTML =
+        "لا يمكنك حذف التطبيق!! <br><br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+      <button onclick="sleep()">تذهب لتنام</button>
+<button onclick="goodEnding2()">تستمر بالمحاوله </button>
+    `;
+}
+
+
+
+function goodEnding2()  {
+    document.getElementById("scene1").src = "seeu2.png";
+    document.getElementById("text1").innerHTML =
+        "لا يمكنك حذف التطبيق!! <br>رساله جديده:<br><strong></strong>";
+
+    document.getElementById("choices1").innerHTML = `
+      <button onclick="sleep()">تذهب لتنام</button>
+<button onclick="phone()">تفتح الرساله </button>
+    `;
+}
+
+
+
+function Ending() {
+    document.getElementById("scene1").src = "phone2.png";
+   document.getElementById("text1").innerHTML = `
+    تستيقظ على اشعار.<br>
+    "سنلتقي مرة أخرى"<br>
+    <strong></strong>
+`;
+
+    document.getElementById("choices1").innerHTML = `
+     <button onclick="resetPart2(); goPart('part2')">PART 2</button>
+
+
+    `;
+}
+
+
+function resetPart1() {
+  document.getElementById("scene1").src = "seeu.png";
+
+  document.getElementById("text1").innerHTML = `
+    الساعة 1:47 فجرًا.<br>
+    هاتفك يضيء بإشعار غريب من تطبيق لم تحمله مسبقا:<br><br>
+    «نحن نراك الآن.»
+  `;
+
+  document.getElementById("choices1").innerHTML = `
+    <button onclick="lookBack()">تنظر خلفك</button>
+    <button onclick="closePhone()">تغلق الهاتف</button>
+  `;
+}
+
+/* =================================================
+   🔹🔹🔹 هنا تكتبين دوال PART 2 🔹🔹🔹
+================================================= */
+
+function third() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "غادرت المنزل<br> شعرت بحركه خلفك تستدير بسرعه <br> كان هناك ظل يتحرك بسرعه بالظلام و باب المنزل يصدر صوتا عاليا ";
+
+    document.getElementById("choices2").innerHTML = `
+       <button onclick="third1()">تحاول تأمين نفسك </button>
+  <button onclick="police1()">تذهب لمركز الشرطه </button>
+
+    `;
+}
+
+// وظائف النهاية كمثال
+function third1() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "بينما تستمر بالسير كان  العالم بأكمله يبدو فارغا <br> وجدت مكان قادر على الاختباء فيه ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="stay1()">تختبئ فيه </button>
+  <button onclick="third2()">تغير مكانك </button>
+
+`;
+}
+function third2() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تشعر بأصوات حركه خلفك و كأن شخص ما يلاحقك ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="stay1()">تعود لتختبئ في ذلك المكان </button>
+  <button onclick="third3()">تركض هاربا </button>
+
+`;
+}
+
+function third3() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تجري حتى تشعر بالتعب <br> لازالت الاصوات تتبعك و تقترب اكثر فأكثر ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="stop1()">تتوقف عن الركض </button>
+  <button onclick="third4()">تستمر </button>
+
+`;
+}
+function third4() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تجري حتى تسقط منهكا عاجز على الحركه و لم تعد تشعر بشيء حتى ظهر ظل امامك <br>تحاول النظر اليه وسط الظلام و لا تقدر  <br>ليصدر هذا الظل صوت مألوف <strong>قلت لك لا تهرب  </strong>";
+
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="die()">??</button>
+ 
+
+`;
+}
+function die() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تغمض عينيك بعد سماعك هذا الصوت .....<br><strong> لقد متت !!</strong>";
+    document.getElementById("choices2").innerHTML = `
+<button onclick="resetStart(); goPart('start')"> عوده للبدايه </button>
+
+  
+
+`;
+}
+function stop1() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تتوقف بينما انت منهك <br>كان الصوت يقترب ثم فجأه <br><strong>تتلقى ضربه على رأسك بقوه </strong>";
+ 
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="die2()">؟؟</button>
+ 
+
+`;
+}
+function die2() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "مع سقوطك من قوة الضربه فقدت كل احاسيسك للحظه حتى تسمع صوت <br><strong>اخبرتك لا تحاول الهروب !! </strong>لقد متت ";    document.getElementById("choices2").innerHTML = `
+ <button onclick="resetStart(); goPart('start')"> عوده للبدايه </button>
+
+  
+
+`;
+}
+
+function stay1() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تبقى جالسا بالمكان <br>كان الهدوء مخيفاََ استمر لساعات حتى شعرت بجوعِِ كبير  ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="die3()">تبقى في مكانك مستسلم لقدرك </button>
+  <button onclick="stay2()">تذهب لتبحث على غذاء </button>
+
+`;
+}
+function die3() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تبقى في مكانك حتى يزيد جوعك و عطشك لدرجه يغمى عليك <br><br><br> لقد متت ";
+    document.getElementById("choices2").innerHTML = `
+<button onclick="resetStart(); goPart('start')"> عوده للبدايه </button>
+
+`;
+}
+function stay2() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تخرج من المكان بحذر و خوف وتتجول لتجد امامك <br>منزل و متجر  ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="home()">تدخل للمنزل </button>
+  <button onclick="shop()">تدخل للمتجر</button>
+
+`;
+}
+function home() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "لقد كان فارغا بالكامل و مرتب و بهدوء مريب ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="goo()">تخرج من المنزل </button>
+  <button onclick="home2()">تتجول بالمنزل </button>
+<button onclick="home3()">تذهب للثلاجه </button>
+
+
+`;
+}
+ function home3() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "الثلاجه فارغه ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="goo()">تغادر المنزل</button>
+  <button onclick="home2()">تتجول في المنزل</button>
+
+`;
+}
+function home2() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "تستمر بالتجول و لا تجد شيءا ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="goo()">تذهب لتنام</button>
+  <button onclick="e()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+
+`;
+}
+function e() {
+ document.getElementById("scene2").src = "صوره.png";
+
+    document.getElementById("text2").innerHTML = "       ";
+    document.getElementById("choices2").innerHTML = `
+ <button onclick="sleep()">تذهب لتنام</button>
+  <button onclick="sleep()">تذهب لتنام</button>
+`;
+}
+
+
+function resetPart2() {
+  document.getElementById("scene2").src = " ";
+  document.getElementById("text2").innerHTML = "PART 2 <br>كيف كانت اخر نهايه وصلت لها ؟";
+
+  document.getElementById("choices2").innerHTML = `
+          <button onclick="first()">
+            <img src="phone3.png" class="btn-img" alt="">
+            <span class="btn-text">تلعب لعبه</span>
+        </button>
+
+        <button onclick="sec()">
+            <img src="room2.png" class="btn-img" alt="">
+            <span class="btn-text">تستيقظ على رساله سنلتقي لاحقا</span>
+        </button>
+
+        <button onclick="third()">
+            <img src="exit.png" class="btn-img" alt="">
+            <span class="btn-text">غادرت المنزل</span>
+        </button>
+  `;
+}
+
+
+
+
+
+
+/* =================================================
+   🔹🔹🔹 هنا تكتبين دوال PART 3 🔹🔹🔹
+================================================= */
+
+function starty() {
+  document.querySelector("#start .box").innerHTML = `
+    <h2>اختاري البارت</h2>
+ <button onclick="resetPart1(); goPart('part1')">PART 1</button>
+<button onclick="resetPart2(); goPart('part2')">PART 2</button>
+    <button onclick="goPart('part3')">PART 3</button>
+  `;
+}
+
+
+function resetStart() {
+  document.querySelector("#start .box").innerHTML = `
+    <h2>ما ستراه الان هو مجرد محاولة لصناعة لعبة قصصيه</h2>
+    <button onclick="starty()">ابدأ</button>
+  `;
+}
+
+
+
+
+
+
+document.body.addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON") {
+        const clickSound = document.getElementById("clickSound");
+        clickSound.currentTime = 0;
+        clickSound.play();
+    }
+});
+
+
+let bgStarted = false;
+document.body.addEventListener("click", () => {
+    const bgMusic = document.getElementById("bgMusic");
+    if (!bgStarted) {
+        bgMusic.muted = false;   
+        bgMusic.play();         
+        bgStarted = true;
+    }
+});
+
+
+
+
+</script>
+
+</body>
+</html>
